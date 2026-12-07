@@ -21,5 +21,9 @@ COPY . /var/www/html/
 RUN mkdir -p /var/www/html/public/uploads/fotografias \
     && chown -R www-data:www-data /var/www/html/public/uploads
 
-EXPOSE 80 10000
-CMD sh -c "sed -i 's/80/\${PORT:-80}/g' /etc/apache2/sites-available/000-default.conf /etc/apache2/ports.conf && apache2-foreground"
+# Script de arranque idempotente que adapta Apache al puerto dinámico de Railway/Render
+RUN printf '#!/bin/bash\nset -e\nPORT="${PORT:-80}"\necho "Listen ${PORT}" > /etc/apache2/ports.conf\nsed -ri "s/<VirtualHost \\*:[0-9]+>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf\nexec apache2-foreground\n' > /usr/local/bin/start-apache.sh \
+    && chmod +x /usr/local/bin/start-apache.sh
+
+EXPOSE 80
+CMD ["/usr/local/bin/start-apache.sh"]
