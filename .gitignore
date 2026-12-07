@@ -1,0 +1,5 @@
+public/uploads/fotografias/*
+!public/uploads/fotografias/.gitkeep
+*.log
+.DS_Store
+Thumbs.db

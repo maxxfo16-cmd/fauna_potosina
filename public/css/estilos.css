@@ -1,0 +1,262 @@
+/**
+ * ====================================================================
+ * EXPLORADORES DE LA FAUNA POTOSINA
+ * Hoja de Estilos Educativa Infantil y Panel Administrativo (Sección 4 y 12)
+ * Colores: Verdes, Amarillos, Azules y Naranjas | Fondos claros y legibles
+ * ====================================================================
+ */
+
+:root {
+    --fp-verde-bosque: #15803d;
+    --fp-verde-hoja: #22c55e;
+    --fp-verde-claro: #dcfce7;
+    --fp-amarillo-sol: #f59e0b;
+    --fp-amarillo-claro: #fef3c7;
+    --fp-azul-rio: #0284c7;
+    --fp-azul-claro: #e0f2fe;
+    --fp-naranja-aventura: #ea580c;
+    --fp-naranja-claro: #ffedd5;
+    --fp-fondo-crema: #f8faf5;
+    --fp-texto-oscuro: #1e293b;
+}
+
+body {
+    background-color: var(--fp-fondo-crema);
+    color: var(--fp-texto-oscuro);
+    font-family: 'Segoe UI', 'Nunito', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+}
+
+/* Encabezado Educativo del Alumno */
+.navbar-explorador {
+    background: linear-gradient(135deg, #166534 0%, #15803d 60%, #059669 100%);
+    box-shadow: 0 4px 16px rgba(21, 128, 61, 0.18);
+}
+
+.brand-badge {
+    width: 46px;
+    height: 46px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Tarjetas infantiles con bordes redondeados y animaciones suaves */
+.card-aventura {
+    background: #ffffff;
+    border-radius: 1.35rem;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-aventura:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+    border-color: #86efac;
+}
+
+body.modal-open .card-aventura:hover {
+    transform: none;
+}
+
+/* Botones grandes y fáciles de identificar para niños de primaria */
+.btn-aventura {
+    border-radius: 50rem;
+    padding: 0.7rem 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-aventura:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.btn-aventura:active {
+    transform: translateY(0);
+}
+
+/* Banner Principal de Aventura */
+.hero-aventura {
+    background: linear-gradient(135deg, #14532d 0%, #15803d 55%, #0284c7 100%);
+    color: #ffffff;
+    border-radius: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(21, 128, 61, 0.22);
+}
+
+/* Píldora de puntos acumulados y nombre del explorador */
+.explorador-status-pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50rem;
+    padding: 0.35rem 1rem;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.puntos-badge {
+    background: #fbbf24;
+    color: #1e293b;
+    border-radius: 50rem;
+    padding: 0.3rem 0.85rem;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Tarjetas de animales en catálogo */
+.animal-card-img {
+    height: 210px;
+    width: 100%;
+    object-fit: cover;
+    border-top-left-radius: 1.25rem;
+    border-top-right-radius: 1.25rem;
+    background-color: #f1f5f9;
+}
+
+/* Secciones de la ficha informativa (Sección 10) */
+.ficha-seccion {
+    border-radius: 1.25rem;
+    padding: 1.35rem;
+    height: 100%;
+    border: 2px solid transparent;
+}
+
+.ficha-como-soy {
+    background-color: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.ficha-que-como {
+    background-color: #fffbeb;
+    border-color: #fde68a;
+}
+
+.ficha-donde-vivo {
+    background-color: #f0f9ff;
+    border-color: #bae6fd;
+}
+
+.ficha-sabias-que {
+    background-color: #fff7ed;
+    border-color: #fed7aa;
+}
+
+.ficha-cuidarme {
+    background-color: #ecfdf5;
+    border-color: #6ee7b7;
+}
+
+/* Botones de opciones en los desafíos (accesibles con mouse, teclado y pantalla táctil) */
+.opcion-juego-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    padding: 1rem 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 1rem;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+.opcion-juego-btn:hover:not(:disabled) {
+    border-color: #0284c7;
+    background-color: #f0f9ff;
+    transform: translateX(4px);
+}
+
+.opcion-juego-btn:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+.opcion-juego-btn.opcion-correcta {
+    background-color: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #14532d !important;
+}
+
+.opcion-juego-btn.opcion-incorrecta {
+    background-color: #fee2e2 !important;
+    border-color: #dc2626 !important;
+    color: #7f1d1d !important;
+}
+
+/* Tarjetas para el Juego 4: Relaciona las parejas */
+.pareja-item {
+    padding: 0.95rem 1.15rem;
+    border-radius: 1rem;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+}
+
+.pareja-item:hover:not(.pareja-resuelta) {
+    border-color: #0284c7;
+    background-color: #f0f9ff;
+}
+
+.pareja-item.pareja-seleccionada {
+    border-color: #f59e0b;
+    background-color: #fef3c7;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+}
+
+.pareja-item.pareja-resuelta {
+    border-color: #16a34a;
+    background-color: #dcfce7;
+    color: #14532d;
+    cursor: default;
+}
+
+.pareja-item.pareja-error {
+    border-color: #dc2626;
+    background-color: #fee2e2;
+}
+
+/* Estrellas de puntuación */
+.estrella-icono {
+    font-size: 2.6rem;
+    color: #cbd5e1;
+    display: inline-block;
+    margin: 0 0.2rem;
+}
+
+.estrella-icono.activa {
+    color: #f59e0b;
+    filter: drop-shadow(0 3px 6px rgba(245, 158, 11, 0.35));
+}
+
+/* Panel Administrativo */
+.admin-sidebar {
+    width: 265px;
+    min-height: 100vh;
+}
+
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        position: fixed;
+        top: 0;
+        left: -270px;
+        z-index: 1050;
+        transition: left 0.25s ease;
+    }
+    .admin-sidebar.show-mobile {
+        left: 0;
+    }
+}

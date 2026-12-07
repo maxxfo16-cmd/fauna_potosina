@@ -1,0 +1,19 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Seguridad (Sección 20): Restringir acceso HTTP directo a carpetas internas del sistema
+    RewriteRule ^(app|config|core|database|docs)(/.*)?$ - [F,L]
+
+    # Permitir ejecutar directamente el script de diagnóstico de conexión en la raíz
+    RewriteRule ^test_conexion\.php$ - [L]
+
+    # Reenviar la raíz hacia la carpeta public/
+    RewriteRule ^$ public/ [L]
+
+    # Reenviar cualquier otra petición hacia public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Impedir listado de directorios
+Options -Indexes
