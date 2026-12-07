@@ -166,6 +166,8 @@ class Database
         if (!$sql) {
             return;
         }
+        // Eliminar BOM UTF-8 si existiera al inicio del archivo SQL
+        $sql = preg_replace('/^\xEF\xBB\xBF/', '', $sql);
 
         $statements = self::splitSqlStatements($sql);
         $pdo->exec("SET FOREIGN_KEY_CHECKS = 0");
