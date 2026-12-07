@@ -78,6 +78,12 @@ class Database
                 $dsn = "mysql:host={$host};port={$port};dbname={$dbName};charset={$charset}";
                 $pdo = new PDO($dsn, $user, $pass, $options);
                 self::$activePort = $port;
+
+                // En entornos en la nube (Railway, Render, Aiven), inicializar esquema automáticamente si la BD está vacía
+                if (!in_array($host, ['127.0.0.1', 'localhost'], true)) {
+                    self::autoInitializeCloudSchema($pdo);
+                }
+
                 return $pdo;
             } catch (PDOException $e) {
                 $lastException = $e;
@@ -137,5 +143,100 @@ class Database
                 'message' => $e->getMessage(),
             ];
         }
+    }
+
+    /**
+     * Si la base de datos en la nube aún está vacía (no existe la tabla 'docentes' o 'animales'),
+     * importa automáticamente database/fauna_potosina_cloud.sql una sola vez.
+     */
+    private static function autoInitializeCloudSchema(PDO $pdo): void
+    {
+        $existeAnimales = $pdo->query("SHOW TABLES LIKE 'animales'")->fetchColumn();
+        $existeDocentes = $pdo->query("SHOW TABLES LIKE 'docentes'")->fetchColumn();
+        if ($existeAnimales && $existeDocentes) {
+            return;
+        }
+
+        $sqlFile = ROOT_PATH . '/database/fauna_potosina_cloud.sql';
+        if (!file_exists($sqlFile)) {
+            return;
+        }
+
+        $sql = file_get_contents($sqlFile);
+        if (!$sql) {
+            return;
+        }
+
+        $statements = self::splitSqlStatements($sql);
+        $pdo->exec("SET FOREIGN_KEY_CHECKS = 0");
+        foreach ($statements as $stmt) {
+            $trimmed = trim($stmt);
+            if ($trimmed !== '') {
+                $pdo->exec($trimmed);
+            }
+        }
+        $pdo->exec("SET FOREIGN_KEY_CHECKS = 1");
+    }
+
+    /**
+     * Divide un script SQL en sentencias individuales respetando cadenas con comillas y comentarios
+     */
+    private static function splitSqlStatements(string $sql): array
+    {
+        $statements = [];
+        $current = '';
+        $inSingleQuote = false;
+        $inDoubleQuote = false;
+        $len = strlen($sql);
+
+        for ($i = 0; $i < $len; $i++) {
+            $char = $sql[$i];
+            $next = ($i + 1 < $len) ? $sql[$i + 1] : '';
+
+            // Ignorar comentarios de línea '-- ...' cuando no estamos dentro de una cadena
+            if (!$inSingleQuote && !$inDoubleQuote && $char === '-' && $next === '-') {
+                while ($i < $len && $sql[$i] !== "\n") {
+                    $i++;
+                }
+                continue;
+            }
+
+            // Ignorar comentarios de bloque '/* ... */'
+            if (!$inSingleQuote && !$inDoubleQuote && $char === '/' && $next === '*') {
+                $i += 2;
+                while ($i + 1 < $len && !($sql[$i] === '*' && $sql[$i + 1] === '/')) {
+                    $i++;
+                }
+                $i++;
+                continue;
+            }
+
+            if ($char === "'" && !$inDoubleQuote) {
+                // Verificar escape \' o ''
+                $escaped = ($i > 0 && $sql[$i - 1] === '\\');
+                if (!$escaped) {
+                    $inSingleQuote = !$inSingleQuote;
+                }
+            } elseif ($char === '"' && !$inSingleQuote) {
+                $escaped = ($i > 0 && $sql[$i - 1] === '\\');
+                if (!$escaped) {
+                    $inDoubleQuote = !$inDoubleQuote;
+                }
+            } elseif ($char === ';' && !$inSingleQuote && !$inDoubleQuote) {
+                if (trim($current) !== '') {
+                    $statements[] = $current;
+                }
+                $current = '';
+                continue;
+            }
+
+            $current .= $char;
+        }
+
+        if (trim($current) !== '') {
+            $statements[] = $current;
+        }
+
+        return $statements;
     }
 }
